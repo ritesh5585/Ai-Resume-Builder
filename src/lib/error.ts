@@ -17,6 +17,12 @@ export function asyncHandler(
     try {
       return await handler(...args);
     } catch (error: any) {
+      if (
+        error?.digest?.startsWith("NEXT_") ||
+        error?.digest === "HANGING_PROMISE_REJECTION"
+      ) {
+        throw error;
+      }
       if (error instanceof AppError) {
         return NextResponse.json<ApiResponse>(
           { success: false, message: error.message },

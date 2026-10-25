@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 import connectToDB from "@/lib/database";
 import { asyncHandler } from "@/lib/error";
 import { verifyToken } from "@/lib/jwt";
@@ -6,6 +6,7 @@ import UserModel from "@/models/user.model";
 import { ApiResponse } from "@/types/api.type";
 
 export const GET = asyncHandler(async (req: NextRequest) => {
+  await connection();
   const token = req.cookies.get("token")?.value;
   if (!token) {
     return NextResponse.json<ApiResponse>({

@@ -3,7 +3,7 @@ import { AppError, asyncHandler } from "@/lib/error";
 import { ApiResponse } from "@/types/api.type";
 import getUser from "@/lib/getUser";
 import resumenModel from "@/models/resume.model";
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 
 const ALLOWED_FIELDS = [
   "title",
@@ -24,6 +24,7 @@ export const GET = asyncHandler(
     req: NextRequest,
     { params }: { params: Promise<{ resumeId: string }> },
   ) => {
+    await connection();
     await connectDB();
 
     const userId = await getUser(req);

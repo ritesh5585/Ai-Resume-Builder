@@ -3,9 +3,10 @@ import { asyncHandler } from "@/lib/error";
 import { ApiResponse } from "@/types/api.type";
 import getUser from "@/lib/getUser";
 import resumeModel from "@/models/resume.model";
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 
 export const GET = asyncHandler(async (req: NextRequest) => {
+  await connection();
   await connectDB();
   const userId = await getUser(req);
 
