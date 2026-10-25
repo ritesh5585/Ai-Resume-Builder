@@ -4,10 +4,10 @@ import { NextRequest } from "next/server";
 import { AppError } from "./error";
 import getUser from "./getUser";
 
-const MAX_REQUESTS = 10;
-const TIME_WINDOW = "1 m";
+const MAX_REQUESTS = 25;
+const TIME_WINDOW = "1 h";
 const WINDOW_MS = 60 * 1000;
-const ERROR_MESSAGE = `Too many requests. Rate limit is ${MAX_REQUESTS} requests per minute.`;
+const ERROR_MESSAGE = `Too many requests. Rate limit is ${MAX_REQUESTS} requests per hour.`;
 
 let ratelimit: Ratelimit | null = null;
 

@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-zinc-950">
+      <body suppressHydrationWarning className="min-h-full flex flex-col bg-white text-zinc-950">
         <Providers>
           <Navbar />
           <main className="flex-1">{children}</main>

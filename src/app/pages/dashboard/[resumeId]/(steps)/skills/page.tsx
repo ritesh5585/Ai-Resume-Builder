@@ -20,7 +20,7 @@ export default function SkillsPage() {
 
   const suggest = async () => {
     const res = await ai.run({ experienceLevel: resume.experienceLevel!, jobTitle: resume.targetRole! });
-    if (res) setSuggested(splitSkills(res.skills));
+    if (res) setSuggested(res.skills);
   };
 
   return (
