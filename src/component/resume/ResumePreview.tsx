@@ -2,8 +2,9 @@
 // Builder preview, dashboard thumbnail aur download page teeno yahi use karenge.
 import { memo } from "react";
 import type { ResumeDTO } from "@/services/resume.api";
+import type { TemplateKey } from "@/types/resume.type";
 
-export type TemplateKey = "classic" | "modern";
+export type { TemplateKey };
 export const TEMPLATES: { key: TemplateKey; label: string }[] = [
   { key: "classic", label: "Classic" },
   { key: "modern", label: "Modern" },

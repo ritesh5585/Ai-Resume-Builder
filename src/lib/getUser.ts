@@ -1,7 +1,7 @@
 import { AppError } from "./error";
 import { cookies } from "next/headers";
 import { verifyToken } from "./jwt";
-import { NextRequest } from "next/server";
+import { NextRequest, connection } from "next/server";
 
 const getUser = async (req?: NextRequest) => {
   let token: string | undefined;
@@ -14,6 +14,7 @@ const getUser = async (req?: NextRequest) => {
   }
 
   if (!token) {
+    await connection();
     const cookieStore = await cookies();
     token = cookieStore.get("token")?.value;
   }

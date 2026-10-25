@@ -32,6 +32,8 @@ export interface Education {
   endDate: string;
 }
 
+export type TemplateKey = "classic" | "modern";
+
 export interface Resume {
   _id?: string;
   user_id: Types.ObjectId;
@@ -39,7 +41,7 @@ export interface Resume {
   summary: string;
   targetRole?: string;
   experienceLevel?: string;
-  template?: string;
+  template?: TemplateKey;
   skills: string;
   personalInfo: PersonalInfo;
   workExp?: WorkExp[];
